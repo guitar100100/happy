@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .cake {
+      font-size: 120px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      user-select: none;
+    }
+
+    .cake:hover {
+      transform: scale(1.1);
+    }
+
+    p {
+      font-size: 22px;
+    }
+
+    .firework {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(15);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="message">주원아 생일 축하해 BROOOO 🎉</h1>
+
+    <div class="cake" onclick="cakeClick()">🎂</div>
+
+    <p>50번만 눌러봐 👀</p>
+    <p id="counter">0 / 50</p>
+  </div>
+
+  <script>
+    let count = 0;
+
+    function cakeClick() {
+      count++;
+
+      document.getElementById('counter').innerText =
+        `${count} / 50`;
+
+      for (let i = 0; i < 12; i++) {
+        const firework = document.createElement('div');
+        firework.classList.add('firework');
+
+        firework.style.left = Math.random() * window.innerWidth + 'px';
+        firework.style.top = Math.random() * window.innerHeight + 'px';
+
+        firework.style.background =
+          `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 1000);
+      }
+
+      if (count === 50) {
+        document.getElementById('message').innerText =
+          '우리는 베스트프렌드 BROO 😎';
+
+        for (let j = 0; j < 120; j++) {
+          const megaFirework = document.createElement('div');
+          megaFirework.classList.add('firework');
+
+          megaFirework.style.left =
+            Math.random() * window.innerWidth + 'px';
+
+          megaFirework.style.top =
+            Math.random() * window.innerHeight + 'px';
+
+          megaFirework.style.background =
+            `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+          document.body.appendChild(megaFirework);
+
+          setTimeout(() => {
+            megaFirework.remove();
+          }, 1500);
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
